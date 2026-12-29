@@ -1,0 +1,713 @@
+<title>Mariana portfolio</title>
+<meta name="claude:search" content="A bilingual (English and Russian) scrolling portfolio of Mariana, a sprinter and journalist from Chelyabinsk. A dark cover with a flashlight reveals her photo in an arch and six newspaper-style stickers; then slides in order of her life: figure skating, track, results, adaptive sport journalism and a news app, the Vox Sciendi research platform in a Roman style, her podcast, a book, a short story, research and a final 'That's me' page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap&subset=latin,cyrillic">
+<style>
+:root{
+  --cherry:#5B100D; --cherry-deep:#2a0605; --cream:#FFEFDE; --rose:#B2453D; --blush:#E9C4B0;
+  --roman:#EAB1A8; --roman-ink:#3B1213;
+  --script:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;
+  --serif:"Cormorant Garamond","Cormorant","Georgia",serif;
+  --caps:"Cinzel","Cormorant SC","Cormorant Garamond",serif;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .86  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--cherry);font-family:var(--serif);font-size:20px;line-height:1.5;margin:0;overflow-x:hidden}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* ---------- fixed top bar ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(42,6,5,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-block:12px}
+.lang{display:flex;gap:6px;align-items:baseline;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase}
+.lang button{background:none;border:0;color:var(--blush);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:2px}
+.lang button[aria-pressed="true"]{color:var(--cream);text-decoration:underline;text-underline-offset:6px}
+.lang i{color:var(--blush);font-style:normal}
+.bar a.c{color:var(--cream);text-decoration:none;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase}
+.bar a.c:hover{text-decoration:underline;text-underline-offset:5px}
+.dots{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:9px}
+.dots a{width:9px;height:9px;border-radius:50%;border:1px solid var(--cream);background:rgba(42,6,5,.5);display:block}
+.dots a.on{background:var(--cream)}
+@media (max-width:860px){.dots{display:none}}
+
+/* ---------- cover with flashlight ---------- */
+.hero{background:var(--cherry) var(--noise);color:var(--cream);position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;
+  touch-action:pan-y;cursor:crosshair}
+.hero .head{padding-top:calc(64px + env(safe-area-inset-top,0px));position:relative;z-index:6;pointer-events:none}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3rem,10vw,7rem);line-height:1.05;margin:0;text-align:center;text-wrap:balance}
+.stage{position:relative;flex:1;width:100%;max-width:1100px;margin:0 auto;min-height:560px}
+.center{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:22px;z-index:3}
+.frame{width:clamp(190px,24vw,280px);aspect-ratio:2/3;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse at 50% 30%,#8a2a22,#3E0907 70%);outline:1px solid rgba(255,239,222,.55);outline-offset:8px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.frame img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:none;display:block}
+.layer{position:absolute;inset:0}
+.layer.base .frame{background:#0c0202;outline-color:rgba(255,239,222,.10);box-shadow:none}
+.layer.base .frame img{opacity:.55}
+.layer.base .obj{filter:blur(7px) brightness(.5) saturate(.7)}
+.layer.base .obj:hover,.layer.base .obj:focus-visible{filter:blur(0) brightness(1) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.layer.lit{pointer-events:none;z-index:3;
+  -webkit-mask-image:radial-gradient(circle var(--rad,230px) at var(--mx,50%) var(--my,40%),#000 38%,transparent 100%);
+  mask-image:radial-gradient(circle var(--rad,230px) at var(--mx,50%) var(--my,40%),#000 38%,transparent 100%)}
+.layer.lit *{pointer-events:none!important}
+.layer.lit .obj{animation:float 8s ease-in-out infinite}
+.reveal{position:relative;z-index:6;background:rgba(42,6,5,.6);border:1px solid rgba(255,239,222,.75);color:var(--cream);font:inherit;font-size:.9rem;letter-spacing:.2em;text-transform:uppercase;padding:10px 24px;border-radius:999px;cursor:pointer;text-decoration:none}
+.reveal:hover,.reveal:focus-visible{background:var(--cream);color:var(--cherry)}
+.obj{position:absolute;display:block;width:var(--w);transform:rotate(var(--r,0deg));z-index:2;transition:transform .5s ease;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));cursor:pointer;animation:float 8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.obj img{width:100%;height:auto;display:block}
+.obj:hover,.obj:focus-visible{transform:rotate(var(--r,0deg)) scale(1.08)}
+.obj:focus-visible{outline:1px solid var(--cream);outline-offset:6px}
+.hero .obj{z-index:2}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.o0{--w:clamp(120px,19vw,240px);--r:-9deg;--d:-1s;right:1%;bottom:3%}
+.o1{--w:clamp(100px,16vw,200px);--r:6deg;--d:-3s;left:2%;top:2%}
+.o2{--w:clamp(84px,14vw,180px);--r:-6deg;--d:-5s;left:1%;top:38%}
+.o3{--w:clamp(60px,10vw,130px);--r:9deg;--d:-2s;right:3%;top:33%}
+.o4{--w:clamp(80px,13vw,160px);--r:14deg;--d:-4s;right:8%;top:0%}
+.o5{--w:clamp(120px,20vw,250px);--r:5deg;--d:-6s;left:4%;bottom:3%}
+@media (max-width:860px){.stage{min-height:640px}.o1{top:1%}.o4{top:0}.o2{top:36%}.o3{top:34%}.center{top:44%}}
+
+
+/* ---------- chapter dividers ---------- */
+#dots a[data-id^=ch]{transform:scale(1.7);border-radius:2px}
+.chap{position:relative;min-height:78svh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--cherry-deep) var(--noise);color:var(--cream);overflow:hidden;padding:110px 20px 80px}
+.chap::before,.chap::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,var(--cream) 0 16px,transparent 16px 24px);opacity:.55}
+.chap::before{top:0}.chap::after{bottom:0}
+.chap .roman-n{font-family:var(--caps);letter-spacing:.5em;font-size:.95rem;color:var(--blush);text-transform:uppercase}
+.chap h2{font-family:var(--script);font-weight:400;font-size:clamp(4rem,15vw,10rem);line-height:1;margin:.1em 0 .15em}
+.chap .bridge{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.7rem);max-width:30em;margin:0 auto 34px;color:var(--cream)}
+.trail{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;list-style:none;margin:0;padding:0}
+.trail li{font-family:var(--caps);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(255,239,222,.35);border-radius:999px;color:rgba(255,239,222,.55)}
+.trail li.past{color:rgba(255,239,222,.8);border-color:rgba(255,239,222,.6)}
+.trail li.now{background:var(--cream);color:var(--cherry);border-color:var(--cream);font-weight:700}
+.chap .arrow{font-size:2.2rem;line-height:1;margin-top:26px;color:var(--blush);animation:float 3.5s ease-in-out infinite}
+#chapLabel{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;font-family:var(--caps);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);opacity:0;transition:.4s;pointer-events:none;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#chapLabel.on{opacity:.9}
+/* ---------- school ---------- */
+.school{background:#E5A99E url(img/bg-class.svg) center bottom/cover no-repeat;color:var(--roman-ink)}
+.school .say{background:rgba(255,239,222,.94);color:var(--roman-ink);max-width:560px;box-shadow:0 20px 40px rgba(59,18,19,.3)}
+.school .say .tag{color:#7a2a26}
+.school .say h2{color:var(--cherry)}
+.school .say p{color:var(--roman-ink)}
+.clip{position:absolute;z-index:2;right:2%;bottom:-2%;width:clamp(320px,40vw,640px);filter:grayscale(.3) sepia(.2) contrast(1.06) drop-shadow(0 22px 24px rgba(59,18,19,.45))}
+.clip img{display:block;width:100%}
+.sit{position:absolute;z-index:2;left:2%;bottom:-2%;width:clamp(300px,42vw,620px);filter:grayscale(.3) sepia(.2) contrast(1.06) drop-shadow(0 22px 24px rgba(59,18,19,.45))}
+.sit img{display:block;width:100%}
+@media(max-width:860px){
+  #chapLabel{display:none}
+  .school{flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .school .wrap{display:block}
+  .school .say{max-width:none;margin:0!important}
+  .clip{position:relative;right:auto;bottom:auto;margin:26px auto -40px;width:88%;display:block}
+  .sit{position:relative;left:auto;bottom:auto;width:88%;margin:26px auto -40px;display:block}
+}
+
+/* ---------- generic slide ---------- */
+.slide{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background-size:cover;background-position:center bottom;padding-block:96px 72px}
+.slide .wrap{position:relative;z-index:3;width:100%}
+.tag{letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;color:var(--rose)}
+.slide h2{font-family:var(--script);font-weight:400;font-size:clamp(2.8rem,7vw,5rem);line-height:1.05;margin:.1em 0 .25em;text-wrap:balance}
+.slide p{margin:0 0 1em;font-size:1.3rem}
+.say{background:rgba(255,239,222,.92);color:var(--cherry);padding:26px 30px;border-radius:4px;max-width:30em;box-shadow:0 18px 40px rgba(42,6,5,.25)}
+.on-dark{color:var(--cream)}
+.on-dark .tag{color:var(--blush)}
+.say.dk{background:rgba(42,6,5,.78);color:var(--cream);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.say.dk .tag{color:var(--blush)}
+.facts{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid currentColor}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid rgba(91,16,13,.25)}
+.say.dk .facts li{border-color:rgba(255,239,222,.25)}
+.facts .k{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);padding-top:.3em}
+.say.dk .facts .k{color:var(--blush)}
+.facts .v{text-align:right}
+.btn{display:inline-block;border:1px solid currentColor;color:inherit;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;padding:9px 20px;border-radius:999px;text-decoration:none;margin:4px 8px 4px 0}
+.btn:hover{background:var(--cherry);color:var(--cream);border-color:var(--cherry)}
+.say.dk .btn:hover,.on-dark .btn:hover{background:var(--cream);color:var(--cherry)}
+.fig{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(42,6,5,.4))}
+.fig img{display:block;width:100%;height:auto}
+
+/* skating */
+#skating{align-items:flex-start}
+#skating .fig{right:12%;bottom:5%;width:clamp(220px,26vw,380px)}
+#skating .say{margin:0 auto 0 0}
+/* track */
+#track{align-items:flex-start}
+#track .fig.a{left:8%;bottom:4%;width:clamp(260px,32vw,470px)}
+/* results */
+#results .fig{left:6%;bottom:5%;width:clamp(240px,30vw,440px)}
+#results .say{margin-left:auto;margin-right:60px;max-width:27em}
+.slide .big{font-family:var(--script);font-size:clamp(4rem,14vw,10rem);line-height:1;opacity:.14;position:absolute;z-index:1;top:12%;white-space:nowrap}
+
+/* adaptive */
+#adaptive{background:var(--cherry) var(--noise);color:var(--cream);align-items:flex-start}
+#adaptive .tag{color:var(--blush)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.vid{position:relative;display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;color:var(--cream);text-decoration:none;
+  background:linear-gradient(160deg,#8a2a22,#2a0605);border:1px solid rgba(255,239,222,.3)}
+.vid img.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .pl{position:absolute;right:12px;bottom:10px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cream);background:rgba(42,6,5,.45);display:grid;place-items:center}
+.vid .pl:after{content:"";border-left:10px solid var(--cream);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.vid .art{position:absolute;inset:0;display:grid;place-items:center;padding:10% 12% 26%}
+.vid .art svg{width:80%;max-height:100%;fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vid .art img{width:70%;max-height:100%;object-fit:contain}
+.subl{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-top:6px}
+.vid span{position:absolute;left:12px;bottom:10px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.vid:hover{outline:2px solid var(--cream)}
+.app{margin-top:56px}
+.app .poster{width:100%;border-radius:6px;display:block;cursor:zoom-in;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.screens{display:flex;gap:12px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x proximity}
+.screens img{height:300px;width:auto;border-radius:12px;flex:none;scroll-snap-align:start;cursor:zoom-in;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.badge{display:inline-block;border:1px solid var(--blush);color:var(--blush);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.deco{position:absolute;z-index:1;opacity:.95;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));pointer-events:none}
+
+/* ---------- Roman slides (Vox Sciendi) ---------- */
+.roman{background:var(--roman) center/cover no-repeat;color:var(--roman-ink);font-family:var(--caps);align-items:center}
+.roman::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(247,217,204,.78),rgba(247,217,204,.35) 55%,transparent 80%);z-index:0}
+#vox1{background-image:url(img/bg-rome1.svg)}#vox2{background-image:url(img/bg-rome2.svg)}#vox3{background-image:url(img/bg-rome3.svg)}
+#vox3.roman::before{background:linear-gradient(90deg,rgba(247,217,204,.86),rgba(247,217,204,.5) 60%,rgba(247,217,204,.2))}
+.rimg.col{align-items:center}.rimg.col .ivs{grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:460px;background:rgba(255,239,222,.55);padding:18px;border-radius:6px}.medal{width:min(300px,70%);aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--cream);box-shadow:0 0 0 2px var(--roman-ink),0 24px 40px rgba(59,18,19,.4)}
+.roman .tag{color:#7a2a26;font-family:var(--caps)}
+.roman h2{font-family:var(--caps);font-weight:700;font-size:clamp(2rem,5.4vw,3.8rem);letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.roman p{font-family:var(--serif);font-size:1.3rem;color:var(--roman-ink)}
+.roman .btn{font-family:var(--caps);border-color:var(--roman-ink)}
+.roman .btn:hover{background:var(--roman-ink);color:var(--roman)}
+.roman .frieze{position:absolute;left:0;right:0;height:34px;z-index:2;background:
+  repeating-linear-gradient(90deg,var(--roman-ink) 0 16px,transparent 16px 24px),linear-gradient(var(--roman-ink),var(--roman-ink));background-size:auto 14px,100% 4px;background-repeat:repeat-x,no-repeat;background-position:0 100%,0 0;opacity:.8}
+.roman .frieze.t{top:0;transform:scaleY(-1)}.roman .frieze.b{bottom:0}
+.roman .num{font-family:var(--caps);letter-spacing:.3em;font-size:.9rem;color:#7a2a26}
+.cut{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 22px 24px rgba(59,18,19,.35))}
+.cut img{display:block;width:100%;height:auto}
+.logo{width:clamp(130px,16vw,190px);display:block;margin-bottom:16px}
+.soc{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.soc a{width:54px;height:54px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;color:inherit;transition:.25s}
+.soc a:hover{background:var(--roman-ink);color:var(--roman);transform:translateY(-3px)}
+.soc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soc svg .f{fill:currentColor;stroke:none}
+.dk-soc a:hover{background:var(--cream);color:var(--cherry)}
+#vox1 .cut.a{right:-2%;bottom:0;width:clamp(260px,40vw,560px);opacity:.96}
+#vox1 .cut.b{right:34%;bottom:-3%;width:clamp(90px,10vw,150px)}
+#vox2 .cut.a{left:0;bottom:0;width:clamp(80px,9vw,140px)}
+#vox2 .cut.b{display:none}
+#vox2 .cut.c{right:4%;bottom:3%;width:clamp(220px,28vw,420px)}
+#vox3 .cut.a{left:0;bottom:2%;width:clamp(210px,27vw,380px)}
+#vox3 .cut.b{right:2%;top:12%;width:clamp(100px,11vw,160px);transform:rotate(8deg)}
+#vox3 .cut.c{left:27%;bottom:3%;width:clamp(90px,10vw,150px)}
+#vox1 .txt,#vox2 .txt{max-width:30em}
+#vox2 .txt{margin:0 auto 0 0;max-width:32em}
+#vox3 .txt{margin-left:auto;max-width:31em;padding-right:8%}
+.guests{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;padding:0;list-style:none}
+.guests li{border:1px solid var(--roman-ink);padding:4px 14px;border-radius:999px;font-family:var(--caps);font-size:.82rem;letter-spacing:.08em}
+
+/* roman layout: picture in its own column, never behind text */
+.rgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.rgrid.flip .rimg{order:-1}
+.rimg{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.rimg img.main{width:100%;max-height:68vh;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(59,18,19,.35))}
+.rimg .arch-logo{position:absolute;left:50%;top:69%;width:33%;transform:translate(-50%,-50%);border-radius:50%}
+#vox1 .txt,#vox2 .txt,#vox3 .txt{max-width:none;margin:0;padding:0;text-align:left}
+.guestline{font-family:var(--caps);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#7a2a26;margin:.2em 0 1.2em;line-height:1.7}
+.ivs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.iv{display:block;text-decoration:none;color:inherit}
+.iv img{width:100%;display:block;border-radius:4px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 12px 24px rgba(59,18,19,.25);transition:.25s}
+.iv:hover img{transform:translateY(-3px)}
+.iv b{display:block;font-family:var(--caps);font-size:.85rem;letter-spacing:.06em;margin-top:8px}
+.iv em{font-family:var(--serif);font-size:1rem}
+.papers+.papers{margin-top:22px}
+.papers h3{font-family:var(--script);font-weight:400;font-size:2rem;margin:0 0 .3em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+@media(max-width:860px){.clip{position:relative;right:auto;top:auto;transform:rotate(2deg);margin:26px auto 0;width:84%}.sit{position:relative;left:auto;bottom:auto;width:86%;margin:24px auto -24px;display:block}.school .wrap{display:flex;flex-direction:column}.roman::before,#vox3.roman::before{background:rgba(247,217,204,.78)}.rgrid,.cols2{grid-template-columns:minmax(0,1fr);gap:26px}.rgrid.flip .rimg{order:0}.rimg img.main{max-height:46vh}.two{grid-template-columns:minmax(0,1fr)}.ivs{grid-template-columns:minmax(0,1fr)}}
+/* ---------- podcasts ---------- */
+#podcasts{background:#1c0807 url(img/bg-studio.svg) center/cover no-repeat;color:var(--cream)}
+#podcasts .tag{color:var(--blush)}
+.why{max-width:44em;margin:26px 0 8px;padding:6px 0 6px 22px;border-left:3px solid var(--blush)}
+.why h3{font-family:var(--script);font-weight:400;font-size:2.2rem;margin:0 0 6px;color:var(--cream)}
+.why p{font-size:1.15rem;margin:.5em 0}
+.eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.ep{display:block;color:var(--cream);text-decoration:none;background:rgba(20,5,4,.55);border:1px solid rgba(255,239,222,.22);border-radius:6px;overflow:hidden;transition:.25s}
+.ep:hover{transform:translateY(-4px);border-color:var(--cream)}
+.ep img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.ep div{padding:10px 14px 12px;font-size:1rem}
+.ep b{display:block;font-weight:600;letter-spacing:.04em}
+.ep em{color:var(--blush)}
+
+/* ---------- book / story / research ---------- */
+#book{background:var(--cherry) var(--noise);color:var(--cream)}
+#book .tag{color:var(--blush)}
+.bk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
+.bk img.cover{width:100%;max-width:380px;display:block;margin:0 auto;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 8px var(--cream)}
+#book h2{color:var(--cream)}
+#story{background:var(--cream) var(--noise)}
+#research{background:var(--cherry) var(--noise);color:var(--cream)}
+#research .tag{color:var(--blush)}
+#research ul{margin:0 0 1em;padding-left:1.1em;font-size:1.15rem}
+#research li{margin-bottom:.4em}
+.papers{border:1px solid rgba(255,239,222,.5);padding:26px 30px;max-width:42em;background:rgba(42,6,5,.4)}
+#story .wrap,#book .wrap,#research .wrap{max-width:980px}
+
+/* ---------- final It's me ---------- */
+.me{background:var(--cherry) var(--noise);color:var(--cream);padding-bottom:0}
+.me .stage{min-height:640px}
+.me h2{font-family:var(--script);font-weight:400;text-align:center;font-size:clamp(3.4rem,11vw,8rem);margin:0;line-height:1.05;position:relative;z-index:6}
+.me .frame img{filter:none}
+.me .center{top:50%}
+
+/* ---------- footer ---------- */
+.foot{background:var(--cherry-deep);color:var(--cream);padding-block:56px 48px;text-align:center}
+.foot p{color:var(--blush);margin:.2em 0 1.2em}
+.mail{display:inline-flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.mail code{font-family:var(--serif);font-size:1.5rem;user-select:all}
+.mail button{background:none;border:1px solid rgba(255,239,222,.6);color:var(--cream);font:inherit;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;border-radius:999px;cursor:pointer}
+.mail button:hover{background:var(--cream);color:var(--cherry)}
+.foot .soc{justify-content:center}
+.small{margin-top:30px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blush)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,3,3,.94);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:4px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  body{font-size:18px}
+  .cols,.bk{grid-template-columns:minmax(0,1fr);gap:26px}
+  .slide{padding-block:88px 56px;align-items:flex-start}
+  .slide p{font-size:1.15rem}
+  .say{padding:20px 20px}
+  .eps{grid-template-columns:minmax(0,1fr)}
+  #skating{align-items:flex-start}
+  #skating .fig{bottom:3%;width:150px;opacity:.95}
+  #skating .say{margin-top:0}
+  #skating .wrap{padding-bottom:190px;align-self:flex-start}
+  #track .fig.a{left:4%;bottom:2%;width:66vw;transform:none}
+  #track .wrap{padding-bottom:230px}
+  #results .fig{width:58vw;bottom:2%}
+  #results .wrap{padding-bottom:230px}
+  #vox3 .txt{margin:0}
+  .screens img{height:240px}
+}
+@media (prefers-reduced-motion:reduce){.obj{animation:none;transition:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+
+<!-- =========================================================================
+  КАК РЕДАКТИРОВАТЬ (по-русски)
+  1. Все тексты и ссылки лежат в блоке CONFIG в самом низу файла. Меняешь слова внутри кавычек.
+     У каждого текста две версии: en (английская) и ru (русская), кнопки EN/RU вверху переключают их.
+  2. Картинки лежат в папке img рядом с этим файлом. Чтобы заменить, положи файл с тем же именем.
+  3. Обложки к видео из VK: положи картинку в img и впиши путь в cover, например cover:"img/vk1.jpg".
+  4. Ссылки на выпуски подкаста: в CONFIG.podcasts.eps у каждого выпуска поле url.
+  5. Результаты в беге и силовых: CONFIG.results.en.facts и ru.facts, добавь строки ["что","значение"].
+  6. Цвета: в начале стиля (--cherry, --cream, --roman). Шрифты: Pinyon Script, Cormorant Garamond, Cinzel.
+  7. Фонарик на первой странице: радиус пятна света в --rad (в .dark), яркость затемнения в rgba там же.
+========================================================================= -->
+
+<div class="bar"><div class="wrap">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button><i>/</i><button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+  </div>
+  <a class="c" href="#contact" id="navContact"></a>
+</div></div>
+<div id="chapLabel" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<header class="hero" id="top">
+  <div class="head"><h1 id="title"></h1></div>
+  <div class="stage" id="stage">
+    <div class="layer base">
+      <div class="center"><div class="frame"><img id="meCover" alt=""></div><a class="reveal" id="reveal" href="#skating"></a></div>
+      <div id="objs"></div>
+    </div>
+    <div class="layer lit" aria-hidden="true">
+      <div class="center"><div class="frame"><img id="meLit" alt=""></div><span class="reveal" id="revealLit" style="visibility:hidden"></span></div>
+      <div id="objsLit"></div>
+    </div>
+  </div>
+</header>
+
+<main id="slides"></main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p id="cText"></p>
+    <div class="mail"><code id="email"></code><button type="button" id="copy"></button></div>
+    <div class="soc dk-soc" id="mySoc"></div>
+    <div class="small" id="foot"></div>
+  </div>
+</footer>
+<div class="lb" id="lb" hidden><img alt=""></div>
+
+<script>
+/* ===================== CONFIG: редактируй только этот блок ===================== */
+const CONFIG = {
+  email: "maranasemenova6@gmail.com",
+  sil: "img/sil_dark.png", silLit: "img/sil_lit.png",   // силуэт с «?» на первой странице
+  me: "img/me.png",                       // твоё фото (вырезка) для арки на первой и последней странице
+  ui: {
+    en: { title: "Who is Mariana?", reveal: "Reveal", contact: "Contact", copy: "Copy", copied: "Copied",
+          cText: "Coaches, editors, researchers: write to me.", foot: "Chelyabinsk, Russia · 2026",
+          itsme: "That's me", open: "Open", videos: "My videos", appTitle: "The app I am building", watch: "Watch", subs: "English subtitles" },
+    ru: { title: "Кто такая Мариана?", reveal: "Раскрыть", contact: "Контакты", copy: "Копировать", copied: "Скопировано",
+          cText: "Тренеры, редакторы, исследователи: пишите мне.", foot: "Челябинск, Россия · 2026",
+          itsme: "Это я", open: "Открыть", videos: "Мои видео", appTitle: "Приложение, над которым я работаю", watch: "Смотреть", subs: "Английские субтитры" }
+  },
+  /* Шесть стикеров на первой странице: img, куда ведёт (id слайда), alt */
+  covers: [
+    { to: "track",     img: "img/spikes.png",     alt: "Track and field" },
+    { to: "adaptive",  img: "img/camera.png",     alt: "Adaptive sport media" },
+    { to: "research",  img: "img/magnifier.png",  alt: "Research" },
+    { to: "podcasts",  img: "img/mic.png",        alt: "Podcast" },
+    { to: "vox1",      img: "img/megaphone.png",  alt: "Vox Sciendi" },
+    { to: "book",      img: "img/book.png",       alt: "Book" }
+  ],
+
+  skating: { photo: "img/skater.png",
+    en: { tag: "age 3", title: "Where it began",
+          text: "I was three when my parents took me to figure skating. That is where my character began to form, and sport has been part of my life ever since." },
+    ru: { tag: "3 года", title: "С чего всё началось",
+          text: "Мне было три года, когда родители привели меня на фигурное катание. Именно там начал формироваться мой характер, и с тех пор спорт стал неотъемлемой частью моей жизни." } },
+
+  track: { photos: ["img/start.png"],
+    en: { tag: "track and field", title: "Learning to start again",
+          text: "I tried many sports before I came to track and field, which later changed my life. Injuries and exhaustion stopped me more than once, and I had to learn to start again, patiently." },
+    ru: { tag: "лёгкая атлетика", title: "Учиться начинать заново",
+          text: "Я прошла много видов спорта, пока не пришла к лёгкой атлетике, которая потом изменила мою жизнь. Травмы и усталость не раз останавливали меня, и мне пришлось учиться начинать заново, терпеливо." } },
+
+  results: { photo: "img/hoodie.png",
+    en: { tag: "results", title: "Everything has its time",
+          text: "What turned my life and my way of thinking upside down was my coach and her different approach. There is no toxic atmosphere here. Here, people believe in me and care about me. I understood that everything has its time. Today I am healthy, in body and in mind, my faith in myself keeps growing, and I love this sport with all my heart.",
+          facts: [ ["60 m", "7.4 s (hand-timed)"], ["100 m", "12.3 s (hand-timed)"], ["Clean", "65 kg"], ["Squat", "95 kg"], ["Hip thrust", "110 kg"], ["Snatch", "37.5 kg"], ["Coach", "E. Vysotskaya, Chelyabinsk"] ] },
+    ru: { tag: "результаты", title: "Всему своё время",
+          text: "Всё перевернули обстановка и другой подход моего тренера: моя жизнь и мышление стали совсем другими. Здесь нет токсичной атмосферы. Здесь в меня верят и меня любят. Я поняла, что всему своё время. Сейчас я здорова и морально, и физически, моя вера в себя растёт, и я люблю этот спорт всем сердцем.",
+          facts: [ ["60 м", "7,4 с (ручной хронометраж)"], ["100 м", "12,3 с (ручной хронометраж)"], ["Взятие", "65 кг"], ["Присед", "95 кг"], ["Ягодичный мостик", "110 кг"], ["Рывок", "37,5 кг"], ["Тренер", "Е. Высоцкая, Челябинск"] ] } },
+
+  adaptive: {
+    videos: [   // картинки вместо людей. art: discus | spikes | football | pool. subs: сюда ссылку на ролик с английскими субтитрами
+      { url: "https://vk.ru/clip-192899486_456239348?c=1", art: "spikes",   en: "Sprint",   ru: "Спринт"   , subs: "" },
+      { url: "https://vk.ru/clip-192899486_456239352?c=1", art: "pool",     en: "Swimming", ru: "Плавание",      subs: "" },
+      { url: "https://vk.ru/clip-192899486_456239353?c=1", art: "football", en: "Football", ru: "Футбол",        subs: "" },
+      { url: "https://vk.ru/clip-192899486_456239361?c=1", art: "discus",   en: "Discus",   ru: "Метание диска", subs: "" }
+    ],
+    poster: "img/app_poster.jpg",
+    screens: ["img/app_welcome.jpg", "img/app_feed.jpg", "img/app_detail.jpg", "img/app_interview.jpg", "img/app_video.jpg", "img/app_rubrics.jpg", "img/app_athletes.jpg"],
+    en: { tag: "journalism", title: "Adaptive sport, my way",
+          text: "I am the only adaptive sport journalist in Chelyabinsk. I film athletes in training without pity or heroism, and I help the adaptive sport center cover its athletes accurately, applying what I know from research. I also learned sign language to speak with deaf athletes directly.",
+          badge: "in development", appName: "Adaptiv74",
+          appText: "Now I am building Adaptiv74, a news app about adaptive sport in the Chelyabinsk region: news feed, interviews, video stories, an athlete catalogue and an archive. This is how it will look." },
+    ru: { tag: "журналистика", title: "Адаптивный спорт по-моему",
+          text: "Я единственный журналист по адаптивному спорту в Челябинске. Снимаю тренировки спортсменов без жалости и героизации и помогаю адаптивному центру правильно освещать своих спортсменов, применяя знания из исследований. Ещё я выучила язык жестов, чтобы говорить с глухими спортсменами напрямую.",
+          badge: "в разработке", appName: "Adaptiv74",
+          appText: "Сейчас я делаю Adaptiv74, новостное приложение об адаптивном спорте Челябинской области: лента новостей, интервью, видео-истории, каталог спортсменов и архив. Вот как оно будет выглядеть." } },
+
+  vox: {
+    site: "https://vox-sciendi-publication.base44.app",
+    socials: [ { type: "instagram", url: "https://www.instagram.com/voxsciendi?fqnt=MmZ6Zm54djlkZzh5&utm_source=qr" },
+               { type: "telegram",  url: "https://t.me/voxsciendi" },
+               { type: "youtube",   url: "https://youtube.com/@voxsciendi?si=nxT6iN-1DGXmSuJy" } ],
+    interviews: [
+      { img: "img/vox_alexey.jpg", url: "https://youtu.be/6Lg-w7uNggY?si=cCC28ByPcBI03OR0", en: ["Alexey Yarmushchik", "Interview for Vox Sciendi"], ru: ["Алексей Ярмущик", "Интервью для Vox Sciendi"] },
+      { img: "img/vox_ronnie.jpg", url: "https://youtu.be/jUTYAsiBDNk?si=ymYnfqzcIQhmMU9h", en: ["Ronnie", "Interview for Vox Sciendi"], ru: ["Ронни", "Интервью для Vox Sciendi"] }
+    ],
+    en: { tag: "co-founder", title: "Vox Sciendi", site: "Visit our site",
+          text: "In Russia there are few convenient and clear sites for science. To make science simpler and more desirable for young people, we created a platform for publishing research. Students from Europe, China, Russia, the USA and Kazakhstan have already published their work here.",
+          phTag: "philosophy", phTitle: "Welcome to Vox Sciendi",
+          ph: [ "Vox Sciendi is Latin for “voice of knowledge”.",
+                "We chose this name because we believe that true knowledge is not meant to be silent. It longs to be spoken, heard, and shared. Every idea, discovery and piece of research deserves its own voice and a place where that voice can reach others.",
+                "Vox Sciendi is a home for all who create with their mind. Here you will find fields for exact sciences, humanities, technology, art, engineering, social studies, and much more. Every person can find their own sphere, publish their work, and let their voice of knowledge be heard.",
+                "Join us: read, publish and discuss." ],
+          iTag: "interviews", iTitle: "Researching yourself",
+          iText: "Besides papers, we make interviews where guests talk about the “research” of themselves. That is the philosophy of our site. I film and write them. Our guests have been popular actors, bloggers, the chair of the Yabloko party and the author of the book “Slovo patsana”.",
+          guestsLabel: "Our guests", guests: ["Actors", "Bloggers", "Yabloko party chair", "Author of “Slovo patsana”"] },
+    ru: { tag: "сооснователь", title: "Vox Sciendi", site: "Перейти на сайт",
+          text: "В России мало удобных и понятных сайтов для науки. Чтобы наука стала проще и желаннее для молодёжи, мы создали платформу для публикации исследований. Здесь уже опубликовали свои работы ребята из Европы, Китая, России, Америки и Казахстана.",
+          phTag: "философия", phTitle: "Добро пожаловать в Vox Sciendi",
+          ph: [ "Vox Sciendi по-латыни значит «голос знания».",
+                "Мы выбрали это имя, потому что верим: настоящее знание не должно молчать. Ему нужно звучать, быть услышанным и разделённым. Каждая идея, открытие и исследование заслуживает своего голоса и места, где этот голос дойдёт до других.",
+                "Vox Sciendi это дом для всех, кто творит умом. Здесь есть точные науки, гуманитарные, технологии, искусство, инженерия, социальные исследования и многое другое. Каждый находит свою сферу, публикует работу и даёт прозвучать своему голосу знания.",
+                "Присоединяйтесь: читайте, публикуйте и обсуждайте." ],
+          iTag: "интервью", iTitle: "Исследование себя",
+          iText: "Кроме статей мы делаем интервью, где гости рассказывают об «исследовании» самих себя. Это философия нашего сайта. Я снимаю и пишу их. У нас в гостях были популярные актёры, блогеры, председатель партии «Яблоко» и автор книги «Слово пацана».",
+          guestsLabel: "Наши гости", guests: ["Актёры", "Блогеры", "Председатель партии «Яблоко»", "Автор «Слова пацана»"] } },
+
+  podcasts: {
+    socials: [ { type: "youtube",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2" },
+               { type: "telegram", url: "https://t.me/ffullthrottle" } ],
+    eps: [   // url всех выпусков пока ведёт на канал: впиши ссылку на каждый выпуск
+      { img: "img/pod_morgunov.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+        en: ["Timur Morgunov", "Strength is in the head: sport, pain and strength"], ru: ["Тимур Моргунов", "Сила в голове: о спорте, боли и силе"] },
+      { img: "img/pod_denisov.jpg",   url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+        en: ["Ivan Denisov", "Love for iron: path, character and faith in yourself"], ru: ["Иван Денисов", "Любовь к железу: о пути, характере и вере в себя"] },
+      { img: "img/pod_zmeikina.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+        en: ["Veronika Zmeikina", "Injuries in sport: what hides behind the pretty picture"], ru: ["Вероника Змейкина", "Травмы в спорте: что скрывается за красивой картинкой"] },
+      { img: "img/pod_shumilova.jpg", url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+        en: ["Viktoria Shumilova", "Eating disorders in sport: the eternal diet"], ru: ["Виктория Шумилова", "РПП в спорте: вечное похудение"] }
+    ],
+    en: { tag: "video podcast", title: "Full Throttle",
+          text: "I host and create a sports podcast. Guests have included a Diamond League winner and a 13-time world champion. We talk about the things behind sport: pain, injuries, character, food and self-belief.",
+          facts: [ ["Episodes", "6"], ["Listeners", "5,000"] ],
+          whyTitle: "Why I started",
+          why: [ "For a long time I stayed silent. I was sure I expressed my thoughts badly in any form, largely because of low self-esteem and other problems. And yet I have always loved to talk. That was the paradox.",
+                 "I could not stand looking at myself, and I was afraid of what others would think. But the wish to speak about what is rarely talked about outweighed everything else. I started, and I could not stop." ] },
+    ru: { tag: "видеоподкаст", title: "Full Throttle",
+          text: "Я веду и создаю спортивный подкаст. Среди гостей были победитель Бриллиантовой лиги и 13-кратный чемпион мира. Мы говорим о том, что стоит за спортом: боль, травмы, характер, питание и вера в себя.",
+          facts: [ ["Выпуски", "6"], ["Слушатели", "5 000"] ],
+          whyTitle: "Зачем я начала",
+          why: [ "Я очень долго молчала. Мне казалось, что я плохо выражаю свои мысли в любом виде, во многом из-за низкой самооценки и других проблем. Но я всегда любила разговаривать. Вот парадокс.",
+                 "Я не могла смотреть на себя и боялась чужого мнения. Но желание говорить о том, о чём говорят мало, перевесило всё остальное. Я начала и не смогла остановиться." ] } },
+
+  book: { cover: "img/book_cover.jpg", url: "https://www.litres.ru/book/mar-iana-vladimirovna-semionova-34355318/do-vremeni-75323554/",
+    en: { tag: "my book", title: "For a Season", btn: "Read on Litres",
+          text: [ "An eating disorder took many years of my life, until one day I did not choose it. When I began to recover, I realised I had almost never seen an honest story about what this illness looks like from the inside. Around me it was either romanticised or not taken seriously, reduced to “just a diet”, and it went to frightening scales. So I decided to turn my experience into a book.",
+                  "“For a Season” is a novella about a seventeen-year-old sprinter, Marianna, who for years hides her illness from her mother, her best friend, her coach and even from herself. The book covers one year of her life: from the very bottom to a fragile, imperfect, but real return to herself. There is no magic recovery in it and no numbers of weight and calories, so the text does not turn into instructions for the ill. There is the truth about how casual words of those close to you sink in, and how hard it is to climb out.",
+                  "The title echoes the Gospel: a temptation departs “for a season”, not for ever. The book ends with an address to the reader: to those who are ill now, and to their loved ones." ] },
+    ru: { tag: "моя книга", title: "До времени", btn: "Читать на Литрес",
+          text: [ "Расстройство пищевого поведения много лет занимало большую часть моей жизни, пока однажды я не сделала выбор не в его пользу. Когда я начала выбираться, я поняла, что почти нигде не видела честного рассказа о том, как эта болезнь выглядит изнутри. Вокруг её либо романтизируют, либо не воспринимают всерьёз, сводя к «просто диетам», и это дошло до пугающих масштабов. Тогда я решила превратить свой опыт в книгу.",
+                  "«До времени» — повесть о семнадцатилетней спринтерше Марианне, которая годами прячет РПП от мамы, лучшей подруги, тренера и даже от самой себя. Книга охватывает один год её жизни: от самого дна болезни до хрупкого, неполного, но настоящего возвращения к себе. В ней нет волшебного выздоровления и нет цифр веса и калорий, чтобы текст не стал инструкцией для тех, кто болен. Зато есть правда о том, как болезнь подпитывают случайные слова близких и как трудно из неё выйти.",
+                  "Название отсылает к Евангелию: искушение отходит «до времени», то есть не навсегда. Книгу завершает обращение к читателю — к тем, кто сейчас болен, и к их близким." ] } },
+
+  story: { url: "https://raft-and-draft.com/",
+    en: { tag: "writing", title: "What I write",
+          text: "I write about what is rarely told honestly: mental disorders, recovery, and how a person lives next to an illness. I write prose, a novella and short stories, and I do not romanticise the illness or turn it into instructions: no numbers, no recipes, only the truth about how it feels. My short story “Propast” was published in a magazine.",
+          btn: "Read “Propast”",
+          nowTag: "in progress", nowTitle: "The story I am writing now",
+          now: [ "A new story about an eating disorder. This time the illness will not be named as a diagnosis. It will be shown through an image, so that the reader feels it before they understand it.",
+                 "The story is still being written. As in my book, there will be no numbers and no advice, only a person and what stands next to her." ] },
+    ru: { tag: "тексты", title: "О чём я пишу",
+          text: "Я пишу о том, о чём редко рассказывают честно: психические расстройства, выздоровление и то, как человек живёт рядом с болезнью. Это проза: повесть и рассказы. Я не романтизирую болезнь и не превращаю её в инструкцию: без цифр и рецептов, только правда о том, каково это. Мой рассказ «Пропасть» вышел в журнале.",
+          btn: "Читать «Пропасть»",
+          nowTag: "в процессе", nowTitle: "Рассказ, который я пишу сейчас",
+          now: [ "Новый рассказ про расстройство пищевого поведения. На этот раз болезнь не будет названа диагнозом. Она будет показана через образ, чтобы читатель почувствовал её раньше, чем поймёт.",
+                 "Рассказ ещё пишется. Как и в книге, в нём не будет цифр и советов, только человек и то, что стоит рядом с ней." ] } },
+
+  research: { url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7029798",
+    en: { tag: "research", title: "My research", btn: "Open on SSRN",
+          firstTitle: "How visible is Paralympic sport in the news?",
+          firstLead: "The first quantitative count of this kind on Russian sports platforms that I could find: earlier Russian studies describe the problem, I measured it. Outside the Paralympics, Championat.com publishes about 528 sports news items a day and only 0.07 about para sport on average; Sports.ru had none at all. In my survey of 290 readers, 89.6% rarely or never see news about it. This is a “vicious circle of invisibility”: media almost do not write about Paralympians, the audience does not know them, and no demand for such materials appears.",
+          firstItems: [ "Topic. The presence of Paralympians in the agenda of Russian sports media.",
+                        "Method. Content analysis of the news of two sports platforms and an audience survey.",
+                        "Main finding. Para sport is almost absent from the everyday agenda and reaches the news only during major Games.",
+                        "Link to my current work. This study became the starting point for my work with Professor Pappous on how podcasts show Paralympians, and it is cited in the literature review of our article." ],
+          nowTitle: "Now: a new study",
+          lead: "I am now working on a new study with Professor Athanasios Pappous (University of Bologna) on how Russian long-form podcasts portray Paralympians.",
+          items: [ "Topic. The image of Paralympians in Russian media after the national team's return to the Paralympics in Milan and Cortina d'Ampezzo in 2026.",
+                   "Material. Five YouTube podcast episodes: Kovalsky, Stat PRO, Galich, DROZD and “Gromche slov”.",
+                   "Method. Qualitative framing analysis. The episode packaging (title, cover, description, chapters), the frames set by the host (tragedy, “super-crip”, patriotism) and how the athlete accepts, changes or rejects them.",
+                   "My role. Transcribing and checking audio transcripts, coding all five interviews, selecting Russian-language literature, the first draft of the introduction and literature review.",
+                   "The idea. Podcasts do not break stereotypes automatically. But they are an informal space where an athlete has time and a voice to argue with the roles imposed on them." ] },
+    ru: { tag: "исследования", title: "Мои исследования", btn: "Открыть на SSRN",
+          firstTitle: "Насколько заметен параспорт в новостях?",
+          firstLead: "Первый количественный подсчёт такого рода на российских спортивных платформах, который мне удалось найти: прежние российские работы описывают проблему, а я её измерила. Вне Паралимпиады на Championat.com выходит в среднем 528 спортивных новостей в день и лишь 0,07 о параспорте, а на Sports.ru их не было совсем. В моём опросе 290 читателей 89,6% редко или никогда не видят новостей о нём. Получается «замкнутый круг невидимости»: медиа почти не пишут о паралимпийцах, аудитория о них не знает, и спроса на такие материалы не возникает.",
+          firstItems: [ "Тема. Присутствие паралимпийцев в повестке российских спортивных медиа.",
+                        "Метод. Контент-анализ новостей двух спортивных платформ и опрос аудитории.",
+                        "Главный вывод. Параспорт почти отсутствует в повседневной повестке и попадает в новости только во время крупных Игр.",
+                        "Связь с текущей работой. Это исследование стало отправной точкой для работы с профессором Паппусом о том, как подкасты показывают паралимпийцев. Оно цитируется в обзоре литературы нашей статьи." ],
+          nowTitle: "Сейчас: новое исследование",
+          lead: "Сейчас я работаю над новым исследованием вместе с профессором Атанасиосом Паппусом (Болонский университет) о том, как российские длинные подкасты показывают паралимпийцев.",
+          items: [ "Тема. Образ паралимпийцев в российских медиа после возвращения сборной на Паралимпиаду в Милане и Кортина-д'Ампеццо в 2026 году.",
+                   "Материал. Пять выпусков YouTube-подкастов: Ковальский, Stat PRO, Галич, DROZD и «Громче слов».",
+                   "Метод. Качественный анализ фрейминга. Отдельно кодируется упаковка выпуска (заголовок, обложка, описание, главы), рамки, которые задаёт ведущий (трагедия, «суперкалека», патриотизм), и ответ спортсмена: принимает, меняет, уводит разговор или сопротивляется.",
+                   "Моя роль. Расшифровка и выверка транскриптов по аудио, кодирование всех пяти интервью, подбор русскоязычной литературы, первый черновик введения и обзора литературы.",
+                   "Идея. Подкасты не ломают стереотипы автоматически. Но это неформальное пространство, где у спортсмена есть время и голос, чтобы спорить с навязанными ему ролями." ] } },
+
+  chapters: {
+    en: { names: ["Sport","Journalism","Writing","Research","School"],
+          bridges: ["It all began on the ice and on the track.","From the track to the microphone: now I tell the stories of others.","Words on paper: what I cannot say out loud.","From stories to numbers: I measure what is rarely noticed.","And behind it all: the school years that shaped me."],
+          chapter: "Chapter" },
+    ru: { names: ["Спорт","Журналистика","Тексты","Исследования","Школа"],
+          bridges: ["Всё началось со льда и беговой дорожки.","С дорожки к микрофону: теперь я рассказываю истории других.","Слова на бумаге: то, что не получается сказать вслух.","От историй к цифрам: я измеряю то, что редко замечают.","И за всем этим стоят школьные годы, которые меня сформировали."],
+          chapter: "Глава" } },
+
+  school: {
+    clip: "img/school_a.png", sit: "img/school_b.png",
+    en: { tag: "school", title: "Class head",
+          text: "School was a big part of my life too. I was the head of my class and looked after it at many different events: creative ones, like KVN (a student comedy contest) and the choir battle, and not creative at all, like GTO (national fitness standards) and school olympiads. Our class had a social-humanities profile, so we took on every creative contest: we won staging competitions and singing contests (I can sing), and joined charity drives and different movements.",
+          cap: "my class",
+          tag2: "school", title2: "Olympiads and extra study",
+          text2: "My class had very smart people. Besides all the school activities, we took part in olympiads, I myself in English, Russian and psychology. We also actively pursued extra education, and of course that took up most of the remaining time." },
+    ru: { tag: "школа", title: "Староста класса",
+          text: "Школа тоже была большой частью моей жизни. Я была старостой класса и курировала его на самых разных мероприятиях: творческих, как КВН и битва хоров, и совсем не творческих, как ГТО и олимпиады. Класс у нас был социально-гуманитарный, поэтому мы брали все творческие конкурсы: выигрывали в постановках и в пении (я умею петь), участвовали в благотворительных акциях и разных движениях.",
+          cap: "мой класс",
+          tag2: "школа", title2: "Олимпиады и доп. образование",
+          text2: "В моём классе были очень умные ребята. Помимо школьных дел, мы участвовали в олимпиадах, я в частности по английскому, русскому и психологии. Ещё мы активно получали дополнительное образование, и ему, конечно, уделялась остальная большая часть времени." } },
+
+  myLinks: [ { type: "youtube",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2" },
+             { type: "telegram", url: "https://t.me/ffullthrottle" } ]
+};
+/* ================================================================================ */
+
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var lang="en";
+  try{var s=localStorage.getItem("lang"); if(s==="ru"||s==="en") lang=s}catch(e){}
+  var C=CONFIG;
+
+  var ICON={
+    instagram:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="17.2" cy="6.8" r="1.1"/></svg>',
+    telegram:'<svg viewBox="0 0 24 24"><path d="M21 4 3 11.2l5.6 2 1.9 6 3-3.7 4.7 3.5z"/><path d="m8.6 13.2 8.9-6.4-6.9 8"/></svg>',
+    youtube:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="f" d="M10 9.2v5.6l5-2.8z"/></svg>'
+  };
+  var NAME={instagram:"Instagram",telegram:"Telegram",youtube:"YouTube"};
+  function soc(list){return list.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener" aria-label="'+NAME[l.type]+'">'+ICON[l.type]+'</a>'}).join("")}
+  function fig(cls,src){return '<div class="fig '+cls+'"><img src="'+esc(src)+'" alt=""></div>'}
+  function facts(f){return f&&f.length?'<ul class="facts">'+f.map(function(x){return '<li><span class="k">'+esc(x[0])+'</span><span class="v">'+esc(x[1])+'</span></li>'}).join("")+'</ul>':''}
+  function ps(a){return a.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")}
+  function chap(n){var c=C.chapters[lang];var items=c.names.map(function(x,i){return '<li class="'+(i<n?'past':i===n?'now':'')+'">'+esc(x)+'</li>'}).join('');
+    return '<section class="chap" id="ch'+(n+1)+'" data-ch="'+esc(c.chapter+' '+['I','II','III','IV','V'][n]+': '+c.names[n])+'"><div class="rv"><div class="roman-n">'+esc(c.chapter)+' '+['I','II','III','IV','V'][n]+'</div><h2>'+esc(c.names[n])+'</h2><p class="bridge">'+esc(c.bridges[n])+'</p><ul class="trail">'+items+'</ul><div class="arrow" aria-hidden="true">↓</div></div></section>'}
+  function frieze(){return '<div class="frieze t"></div><div class="frieze b"></div>'}
+
+  var IDS=["top","ch1","skating","track","results","ch2","adaptive","vox1","vox2","vox3","podcasts","ch3","book","story","ch4","research","ch5","school1","school2","me"];
+
+  function renderObjs(into,lit){
+    $(into).innerHTML=C.covers.slice(0,6).map(function(it,i){
+      if(lit) return '<span class="obj o'+i+'"><img src="'+esc(it.img)+'" alt=""></span>';
+      return '<a class="obj o'+i+'" href="#'+esc(it.to)+'" aria-label="'+esc(it.alt||it.to)+'"><img src="'+esc(it.img)+'" alt=""></a>';
+    }).join("");
+  }
+  var ART={
+    discus:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="62" rx="80" ry="27" transform="rotate(-14 100 62)"/><ellipse cx="100" cy="62" rx="60" ry="19" transform="rotate(-14 100 62)"/><ellipse cx="100" cy="62" rx="22" ry="7" transform="rotate(-14 100 62)"/><path d="M14 104q44 12 94 2"/><path d="M148 14q24 6 36 26"/></svg>',
+    football:'<svg viewBox="0 0 200 120"><circle cx="100" cy="60" r="48"/><polygon points="100,44 115.2,55 109.4,72.9 90.6,72.9 84.8,55"/><path d="M100 44V12M115.2 55l32-10M109.4 72.9l18 25M90.6 72.9l-18 25M84.8 55l-32-10"/></svg>',
+    pool:'<svg viewBox="0 0 200 120"><path d="M12 30h176M12 56h176M12 82h176" stroke-dasharray="1 11" stroke-width="7"/><path d="M8 104q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0"/></svg>',
+    spikes:'<img src="img/spikes.png" alt="">'
+  };
+
+  function render(){
+    var u=C.ui[lang];
+    document.documentElement.lang=lang;
+    $("title").textContent=u.title; $("reveal").textContent=u.reveal; $("navContact").textContent=u.contact;
+    $("cText").textContent=u.cText; $("foot").textContent=u.foot;
+    $("email").textContent=C.email; $("copy").textContent=u.copy;
+    $("mySoc").innerHTML=soc(C.myLinks);
+    $("meCover").src=C.sil; $("meLit").src=C.silLit; $("revealLit").textContent=u.reveal; renderObjs("objs"); renderObjs("objsLit",true);
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
+
+    var sk=C.skating, tr=C.track, rs=C.results, ad=C.adaptive, vx=C.vox, pd=C.podcasts, bk=C.book, st=C.story, rc=C.research;
+    var h="";
+
+    h+=chap(0);
+    /* 1 skating: ice and stands */
+    h+='<section class="slide" id="skating" style="background-image:url(img/bg-ice.svg)"><div class="wrap rv">'+
+       '<div class="say" style="text-align:center"><div class="tag">['+esc(sk[lang].tag)+']</div><h2>'+esc(sk[lang].title)+'</h2><p>'+esc(sk[lang].text)+'</p></div></div>'+fig("",sk.photo)+'</section>';
+
+    /* 2 track */
+    h+='<section class="slide" id="track" style="background-image:url(img/bg-track.svg)"><div class="wrap rv">'+
+       '<div class="say" style="margin-left:auto"><div class="tag">['+esc(tr[lang].tag)+']</div><h2>'+esc(tr[lang].title)+'</h2><p>'+esc(tr[lang].text)+'</p></div></div>'+
+       fig("a",tr.photos[0])+'</section>';
+
+    /* 3 results: stadium */
+    h+='<section class="slide on-dark" id="results" style="background-image:url(img/bg-stadium.svg)"><div class="wrap rv">'+
+       '<div class="say dk"><div class="tag">['+esc(rs[lang].tag)+']</div><h2>'+esc(rs[lang].title)+'</h2><p>'+esc(rs[lang].text)+'</p>'+facts(rs[lang].facts).replace('class="facts"','class="facts two"')+'</div></div>'+fig("",rs.photo)+'</section>';
+
+    /* 4 adaptive */
+    var A=ad[lang];
+    h+=chap(1);
+    h+='<section class="slide" id="adaptive">'+
+       '<div class="wrap"><div class="cols rv"><div><div class="tag">['+esc(A.tag)+']</div><h2>'+esc(A.title)+'</h2><p>'+esc(A.text)+'</p></div>'+
+       '<div><div class="tag">'+esc(u.videos)+'</div><div class="vids">'+ad.videos.map(function(v,i){
+         return '<div class="vcell"><a class="vid" href="'+esc(v.url)+'" target="_blank" rel="noopener" aria-label="'+esc(u.watch)+' '+esc(v[lang])+'"><div class="art">'+ART[v.art]+'</div><div class="pl"></div><span>'+esc(v[lang])+'</span></a>'+(v.subs?'<a class="subl" href="'+esc(v.subs)+'" target="_blank" rel="noopener">'+esc(u.subs)+'</a>':'')+'</div>'}).join("")+'</div></div></div>'+
+       '<div class="app rv"><span class="badge">'+esc(A.badge)+'</span><h2 style="font-size:clamp(2.2rem,5vw,3.6rem)">'+esc(A.appName)+'</h2><p style="max-width:40em">'+esc(A.appText)+'</p>'+
+       '<img class="poster" src="'+esc(ad.poster)+'" alt="Adaptiv74"><div class="screens">'+ad.screens.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy">'}).join("")+'</div></div></div></section>';
+
+    /* 5-7 Vox Sciendi, Roman: picture in its own column */
+    var V=vx[lang];
+    h+='<section class="slide roman" id="vox1">'+frieze()+'<div class="wrap"><div class="rgrid rv"><div class="txt"><div class="tag">['+esc(V.tag)+']</div><h2>'+esc(V.title)+'</h2><p>'+esc(V.text)+'</p>'+
+       '<a class="btn" href="'+esc(vx.site)+'" target="_blank" rel="noopener">'+esc(V.site)+'</a><div class="soc">'+soc(vx.socials)+'</div></div>'+
+       '<div class="rimg"></div></div></div></section>';
+    h+='<section class="slide roman" id="vox2">'+frieze()+'<div class="wrap"><div class="rgrid rv"><div class="txt"><div class="num">MMXXVI</div><div class="tag">['+esc(V.phTag)+']</div><h2>'+esc(V.phTitle)+'</h2>'+ps(V.ph)+'</div>'+
+       '<div class="rimg"><img class="medal" src="img/vox_logo.jpg" alt="Vox Sciendi"></div></div></div></section>';
+    h+='<section class="slide roman" id="vox3">'+frieze()+'<div class="wrap"><div class="rgrid rv"><div class="txt"><div class="tag">['+esc(V.iTag)+']</div><h2>'+esc(V.iTitle)+'</h2><p>'+esc(V.iText)+'</p>'+
+       '<div class="guestline">'+esc(V.guestsLabel)+': '+V.guests.map(esc).join(" · ")+'</div>'+
+       
+       '<a class="btn" href="'+esc(vx.site)+'" target="_blank" rel="noopener">'+esc(V.site)+'</a></div>'+
+       '<div class="rimg col">'+'<div class="ivs">'+vx.interviews.map(function(x){return '<a class="iv" href="'+esc(x.url)+'" target="_blank" rel="noopener"><img src="'+esc(x.img)+'" alt="" loading="lazy"><b>'+esc(x[lang][0])+'</b><em>'+esc(x[lang][1])+'</em></a>'}).join("")+'</div>'+'</div></div></div></section>';
+
+    /* 8 podcasts */
+    var P=pd[lang];
+    h+='<section class="slide" id="podcasts"><div class="wrap rv"><div class="tag">['+esc(P.tag)+']</div><h2>'+esc(P.title)+'</h2><p style="max-width:40em">'+esc(P.text)+'</p><div class="why"><h3>'+esc(P.whyTitle)+'</h3>'+ps(P.why)+'</div>'+facts(P.facts).replace('<ul class="facts">','<ul class="facts" style="max-width:26em">')+
+       '<div class="eps">'+pd.eps.map(function(e){return '<a class="ep" href="'+esc(e.url)+'" target="_blank" rel="noopener"><img src="'+esc(e.img)+'" alt="" loading="lazy"><div><b>'+esc(e[lang][0])+'</b><em>'+esc(e[lang][1])+'</em></div></a>'}).join("")+'</div>'+
+       '<div class="soc dk-soc">'+soc(pd.socials)+'</div></div></section>';
+
+    /* 9 book */
+    var B=bk[lang];
+    h+=chap(2);
+    h+='<section class="slide" id="book"><div class="wrap"><div class="bk rv"><img class="cover" src="'+esc(bk.cover)+'" alt="'+esc(B.title)+'"><div><div class="tag">['+esc(B.tag)+']</div><h2>'+esc(B.title)+'</h2>'+ps(B.text)+'<a class="btn" href="'+esc(bk.url)+'" target="_blank" rel="noopener">'+esc(B.btn)+'</a></div></div></div></section>';
+
+    /* 10 writing */
+    var S=st[lang];
+    h+='<section class="slide" id="story"><div class="wrap"><div class="cols2 rv"><div><div class="tag">['+esc(S.tag)+']</div><h2>'+esc(S.title)+'</h2><p>'+esc(S.text)+'</p><p><a class="btn" href="'+esc(st.url)+'" target="_blank" rel="noopener">'+esc(S.btn)+'</a></p></div>'+
+       '<div><div class="tag">['+esc(S.nowTag)+']</div><h2>'+esc(S.nowTitle)+'</h2>'+ps(S.now)+'</div></div></div></section>';
+
+    /* 11 research: first the finished study, then the new one */
+    var R=rc[lang];
+    h+=chap(3);
+    h+='<section class="slide" id="research"><div class="wrap"><div class="rv"><div class="tag">['+esc(R.tag)+']</div><h2>'+esc(R.title)+'</h2>'+
+       '<div class="papers"><h3>'+esc(R.firstTitle)+'</h3><p>'+esc(R.firstLead)+'</p><ul>'+R.firstItems.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul><a class="btn" href="'+esc(rc.url)+'" target="_blank" rel="noopener">'+esc(R.btn)+'</a></div>'+
+       '<div class="papers"><h3>'+esc(R.nowTitle)+'</h3><p>'+esc(R.lead)+'</p><ul>'+R.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div></div></div></section>';
+
+    var SC=C.school, K=SC[lang];
+    h+=chap(4);
+    h+='<section class="slide school" id="school1"><div class="wrap"><div class="say rv"><div class="tag">['+esc(K.tag)+']</div><h2>'+esc(K.title)+'</h2><p>'+esc(K.text)+'</p></div></div><div class="clip"><img src="'+esc(SC.clip)+'" alt=""></div></section>';
+    h+='<section class="slide school" id="school2"><div class="wrap"><div class="say rv" style="margin-left:auto"><div class="tag">['+esc(K.tag2)+']</div><h2>'+esc(K.title2)+'</h2><p>'+esc(K.text2)+'</p></div></div><div class="sit"><img src="'+esc(SC.sit)+'" alt=""></div></section>';
+    /* 12 It's me */
+    h+='<section class="slide me" id="me"><div class="wrap" style="padding:0"><h2 style="margin-top:8px">'+esc(u.itsme)+'</h2><div class="stage lit" id="stage2"><div class="center"><div class="frame"><img src="'+esc(C.me)+'" alt=""></div></div><div id="objs2"></div></div></div></section>';
+
+    $("slides").innerHTML=h;
+    renderObjs("objs2");
+    watch();
+  }
+
+  /* reveal-on-scroll + side dots */
+  var io=null;
+  function watch(){
+    if(io) io.disconnect();
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in")}})},{threshold:.12});
+    document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+    if(!("IntersectionObserver" in window)) document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+  }
+  $("dots").innerHTML=IDS.map(function(id){return '<a href="#'+id+'" data-id="'+id+'"></a>'}).join("");
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll("#dots a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-id")===e.target.id)});chapNow(e.target.id)}})},{threshold:.5});
+  function chapNow(id){var i=IDS.indexOf(id),lab=null;
+    for(var k=i;k>=0;k--){if(/^ch\d$/.test(IDS[k])){lab=$(IDS[k]);break}}
+    var L=$("chapLabel"); if(lab&&id!=="me"&&!/^ch\d$/.test(id)){L.textContent=lab.getAttribute("data-ch");L.classList.add("on")}else{L.classList.remove("on")}}
+  function observeSlides(){IDS.forEach(function(id){var el=$(id);if(el) sio.observe(el)})}
+
+  render(); observeSlides();
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang)}catch(e){}render();observeSlides()});
+  });
+
+  /* flashlight on the cover: follows the mouse or a finger, drifts on its own until touched */
+  var hero=$("top"), stg=$("stage"), last=0;
+  function spot(x,y){stg.style.setProperty("--mx",x+"px");stg.style.setProperty("--my",y+"px")}
+  function rad(){var w=stg.clientWidth;stg.style.setProperty("--rad",Math.max(150,Math.min(260,w*.18))+"px")}
+  rad(); window.addEventListener("resize",rad);
+  function move(e){var r=stg.getBoundingClientRect();spot(e.clientX-r.left,e.clientY-r.top);last=Date.now()}
+  hero.addEventListener("pointermove",move); hero.addEventListener("pointerdown",move);
+  var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var t0=Date.now();
+  (function idle(){
+    var w=stg.clientWidth,h=stg.clientHeight;
+    if(Date.now()-last>3500){var t=(Date.now()-t0)/1000;spot(w*(.5+.32*Math.sin(t*.55)), h*(.46+.30*Math.sin(t*.8+1)))}
+    if(!calm) requestAnimationFrame(idle); else spot(w*.5,h*.46);
+  })();
+
+  /* lightbox for app images */
+  var lb=$("lb");
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.tagName==="IMG"&&(t.closest(".screens")||t.classList.contains("poster"))){lb.querySelector("img").src=t.src;lb.hidden=false}
+    else if(!lb.hidden){lb.hidden=true}
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true});
+
+  $("copy").addEventListener("click",function(){
+    var u=C.ui[lang];
+    var done=function(){$("copy").textContent=u.copied;setTimeout(function(){$("copy").textContent=u.copy},1600)};
+    var fallback=function(){var s=window.getSelection(),r=document.createRange();r.selectNodeContents($("email"));s.removeAllRanges();s.addRange(r)};
+    try{navigator.clipboard.writeText(C.email).then(done,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
