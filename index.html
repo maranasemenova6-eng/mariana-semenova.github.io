@@ -87,7 +87,7 @@ img{max-width:100%}
 #chapLabel{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;font-family:var(--caps);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);opacity:0;transition:.4s;pointer-events:none;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 #chapLabel.on{opacity:.9}
 /* ---------- school ---------- */
-.school{background:#E5A99E url(img/bg-class.svg) center bottom/cover no-repeat;color:var(--roman-ink)}
+.school{background:#E5A99E url(bg-class.svg) center bottom/cover no-repeat;color:var(--roman-ink)}
 .school .say{background:rgba(255,239,222,.94);color:var(--roman-ink);max-width:560px;box-shadow:0 20px 40px rgba(59,18,19,.3)}
 .school .say .tag{color:#7a2a26}
 .school .say h2{color:var(--cherry)}
@@ -167,7 +167,7 @@ img{max-width:100%}
 .roman{background:var(--roman) center/cover no-repeat;color:var(--roman-ink);font-family:var(--caps);align-items:center}
 .roman::before{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(247,217,204,.78),rgba(247,217,204,.35) 55%,transparent 80%);z-index:0}
-#vox1{background-image:url(img/bg-rome1.svg)}#vox2{background-image:url(img/bg-rome2.svg)}#vox3{background-image:url(img/bg-rome3.svg)}
+#vox1{background-image:url(bg-rome1.svg)}#vox2{background-image:url(bg-rome2.svg)}#vox3{background-image:url(bg-rome3.svg)}
 #vox3.roman::before{background:linear-gradient(90deg,rgba(247,217,204,.86),rgba(247,217,204,.5) 60%,rgba(247,217,204,.2))}
 .rimg.col{align-items:center}.rimg.col .ivs{grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:460px;background:rgba(255,239,222,.55);padding:18px;border-radius:6px}.medal{width:min(300px,70%);aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--cream);box-shadow:0 0 0 2px var(--roman-ink),0 24px 40px rgba(59,18,19,.4)}
 .roman .tag{color:#7a2a26;font-family:var(--caps)}
@@ -222,7 +222,7 @@ img{max-width:100%}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 @media(max-width:860px){.clip{position:relative;right:auto;top:auto;transform:rotate(2deg);margin:26px auto 0;width:84%}.sit{position:relative;left:auto;bottom:auto;width:86%;margin:24px auto -24px;display:block}.school .wrap{display:flex;flex-direction:column}.roman::before,#vox3.roman::before{background:rgba(247,217,204,.78)}.rgrid,.cols2{grid-template-columns:minmax(0,1fr);gap:26px}.rgrid.flip .rimg{order:0}.rimg img.main{max-height:46vh}.two{grid-template-columns:minmax(0,1fr)}.ivs{grid-template-columns:minmax(0,1fr)}}
 /* ---------- podcasts ---------- */
-#podcasts{background:#1c0807 url(img/bg-studio.svg) center/cover no-repeat;color:var(--cream)}
+#podcasts{background:#1c0807 url(bg-studio.svg) center/cover no-repeat;color:var(--cream)}
 #podcasts .tag{color:var(--blush)}
 .why{max-width:44em;margin:26px 0 8px;padding:6px 0 6px 22px;border-left:3px solid var(--blush)}
 .why h3{font-family:var(--script);font-weight:400;font-size:2.2rem;margin:0 0 6px;color:var(--cream)}
@@ -298,7 +298,7 @@ img{max-width:100%}
   1. Все тексты и ссылки лежат в блоке CONFIG в самом низу файла. Меняешь слова внутри кавычек.
      У каждого текста две версии: en (английская) и ru (русская), кнопки EN/RU вверху переключают их.
   2. Картинки лежат в папке img рядом с этим файлом. Чтобы заменить, положи файл с тем же именем.
-  3. Обложки к видео из VK: положи картинку в img и впиши путь в cover, например cover:"img/vk1.jpg".
+  3. Обложки к видео из VK: положи картинку в img и впиши путь в cover, например cover:"vk1.jpg".
   4. Ссылки на выпуски подкаста: в CONFIG.podcasts.eps у каждого выпуска поле url.
   5. Результаты в беге и силовых: CONFIG.results.en.facts и ru.facts, добавь строки ["что","значение"].
   6. Цвета: в начале стиля (--cherry, --cream, --roman). Шрифты: Pinyon Script, Cormorant Garamond, Cinzel.
@@ -344,8 +344,8 @@ img{max-width:100%}
 /* ===================== CONFIG: редактируй только этот блок ===================== */
 const CONFIG = {
   email: "maranasemenova6@gmail.com",
-  sil: "img/sil_dark.png", silLit: "img/sil_lit.png",   // силуэт с «?» на первой странице
-  me: "img/me.png",                       // твоё фото (вырезка) для арки на первой и последней странице
+  sil: "sil_dark.png", silLit: "sil_lit.png",   // силуэт с «?» на первой странице
+  me: "me.png",                       // твоё фото (вырезка) для арки на первой и последней странице
   ui: {
     en: { title: "Who is Mariana?", reveal: "Reveal", contact: "Contact", copy: "Copy", copied: "Copied",
           cText: "Coaches, editors, researchers: write to me.", foot: "Chelyabinsk, Russia · 2026",
@@ -356,27 +356,27 @@ const CONFIG = {
   },
   /* Шесть стикеров на первой странице: img, куда ведёт (id слайда), alt */
   covers: [
-    { to: "track",     img: "img/spikes.png",     alt: "Track and field" },
-    { to: "adaptive",  img: "img/camera.png",     alt: "Adaptive sport media" },
-    { to: "research",  img: "img/magnifier.png",  alt: "Research" },
-    { to: "podcasts",  img: "img/mic.png",        alt: "Podcast" },
-    { to: "vox1",      img: "img/megaphone.png",  alt: "Vox Sciendi" },
-    { to: "book",      img: "img/book.png",       alt: "Book" }
+    { to: "track",     img: "spikes.png",     alt: "Track and field" },
+    { to: "adaptive",  img: "camera.png",     alt: "Adaptive sport media" },
+    { to: "research",  img: "magnifier.png",  alt: "Research" },
+    { to: "podcasts",  img: "mic.png",        alt: "Podcast" },
+    { to: "vox1",      img: "megaphone.png",  alt: "Vox Sciendi" },
+    { to: "book",      img: "book.png",       alt: "Book" }
   ],
 
-  skating: { photo: "img/skater.png",
+  skating: { photo: "skater.png",
     en: { tag: "age 3", title: "Where it began",
           text: "I was three when my parents took me to figure skating. That is where my character began to form, and sport has been part of my life ever since." },
     ru: { tag: "3 года", title: "С чего всё началось",
           text: "Мне было три года, когда родители привели меня на фигурное катание. Именно там начал формироваться мой характер, и с тех пор спорт стал неотъемлемой частью моей жизни." } },
 
-  track: { photos: ["img/start.png"],
+  track: { photos: ["start.png"],
     en: { tag: "track and field", title: "Learning to start again",
           text: "I tried many sports before I came to track and field, which later changed my life. Injuries and exhaustion stopped me more than once, and I had to learn to start again, patiently." },
     ru: { tag: "лёгкая атлетика", title: "Учиться начинать заново",
           text: "Я прошла много видов спорта, пока не пришла к лёгкой атлетике, которая потом изменила мою жизнь. Травмы и усталость не раз останавливали меня, и мне пришлось учиться начинать заново, терпеливо." } },
 
-  results: { photo: "img/hoodie.png",
+  results: { photo: "hoodie.png",
     en: { tag: "results", title: "Everything has its time",
           text: "What turned my life and my way of thinking upside down was my coach and her different approach. There is no toxic atmosphere here. Here, people believe in me and care about me. I understood that everything has its time. Today I am healthy, in body and in mind, my faith in myself keeps growing, and I love this sport with all my heart.",
           facts: [ ["60 m", "7.4 s (hand-timed)"], ["100 m", "12.3 s (hand-timed)"], ["Clean", "65 kg"], ["Squat", "95 kg"], ["Hip thrust", "110 kg"], ["Snatch", "37.5 kg"], ["Coach", "E. Vysotskaya, Chelyabinsk"] ] },
@@ -391,8 +391,8 @@ const CONFIG = {
       { url: "https://vk.ru/clip-192899486_456239353?c=1", art: "football", en: "Football", ru: "Футбол",        subs: "" },
       { url: "https://vk.ru/clip-192899486_456239361?c=1", art: "discus",   en: "Discus",   ru: "Метание диска", subs: "" }
     ],
-    poster: "img/app_poster.jpg",
-    screens: ["img/app_welcome.jpg", "img/app_feed.jpg", "img/app_detail.jpg", "img/app_interview.jpg", "img/app_video.jpg", "img/app_rubrics.jpg", "img/app_athletes.jpg"],
+    poster: "app_poster.jpg",
+    screens: ["app_welcome.jpg", "app_feed.jpg", "app_detail.jpg", "app_interview.jpg", "app_video.jpg", "app_rubrics.jpg", "app_athletes.jpg"],
     en: { tag: "journalism", title: "Adaptive sport, my way",
           text: "I am the only adaptive sport journalist in Chelyabinsk. I film athletes in training without pity or heroism, and I help the adaptive sport center cover its athletes accurately, applying what I know from research. I also learned sign language to speak with deaf athletes directly.",
           badge: "in development", appName: "Adaptiv74",
@@ -408,8 +408,8 @@ const CONFIG = {
                { type: "telegram",  url: "https://t.me/voxsciendi" },
                { type: "youtube",   url: "https://youtube.com/@voxsciendi?si=nxT6iN-1DGXmSuJy" } ],
     interviews: [
-      { img: "img/vox_alexey.jpg", url: "https://youtu.be/6Lg-w7uNggY?si=cCC28ByPcBI03OR0", en: ["Alexey Yarmushchik", "Interview for Vox Sciendi"], ru: ["Алексей Ярмущик", "Интервью для Vox Sciendi"] },
-      { img: "img/vox_ronnie.jpg", url: "https://youtu.be/jUTYAsiBDNk?si=ymYnfqzcIQhmMU9h", en: ["Ronnie", "Interview for Vox Sciendi"], ru: ["Ронни", "Интервью для Vox Sciendi"] }
+      { img: "vox_alexey.jpg", url: "https://youtu.be/6Lg-w7uNggY?si=cCC28ByPcBI03OR0", en: ["Alexey Yarmushchik", "Interview for Vox Sciendi"], ru: ["Алексей Ярмущик", "Интервью для Vox Sciendi"] },
+      { img: "vox_ronnie.jpg", url: "https://youtu.be/jUTYAsiBDNk?si=ymYnfqzcIQhmMU9h", en: ["Ronnie", "Interview for Vox Sciendi"], ru: ["Ронни", "Интервью для Vox Sciendi"] }
     ],
     en: { tag: "co-founder", title: "Vox Sciendi", site: "Visit our site",
           text: "In Russia there are few convenient and clear sites for science. To make science simpler and more desirable for young people, we created a platform for publishing research. Students from Europe, China, Russia, the USA and Kazakhstan have already published their work here.",
@@ -436,13 +436,13 @@ const CONFIG = {
     socials: [ { type: "youtube",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2" },
                { type: "telegram", url: "https://t.me/ffullthrottle" } ],
     eps: [   // url всех выпусков пока ведёт на канал: впиши ссылку на каждый выпуск
-      { img: "img/pod_morgunov.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+      { img: "pod_morgunov.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
         en: ["Timur Morgunov", "Strength is in the head: sport, pain and strength"], ru: ["Тимур Моргунов", "Сила в голове: о спорте, боли и силе"] },
-      { img: "img/pod_denisov.jpg",   url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+      { img: "pod_denisov.jpg",   url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
         en: ["Ivan Denisov", "Love for iron: path, character and faith in yourself"], ru: ["Иван Денисов", "Любовь к железу: о пути, характере и вере в себя"] },
-      { img: "img/pod_zmeikina.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+      { img: "pod_zmeikina.jpg",  url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
         en: ["Veronika Zmeikina", "Injuries in sport: what hides behind the pretty picture"], ru: ["Вероника Змейкина", "Травмы в спорте: что скрывается за красивой картинкой"] },
-      { img: "img/pod_shumilova.jpg", url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
+      { img: "pod_shumilova.jpg", url: "https://youtube.com/@fullthrottle03?si=Q4Sonn1RNUdCcEo2",
         en: ["Viktoria Shumilova", "Eating disorders in sport: the eternal diet"], ru: ["Виктория Шумилова", "РПП в спорте: вечное похудение"] }
     ],
     en: { tag: "video podcast", title: "Full Throttle",
@@ -458,7 +458,7 @@ const CONFIG = {
           why: [ "Я очень долго молчала. Мне казалось, что я плохо выражаю свои мысли в любом виде, во многом из-за низкой самооценки и других проблем. Но я всегда любила разговаривать. Вот парадокс.",
                  "Я не могла смотреть на себя и боялась чужого мнения. Но желание говорить о том, о чём говорят мало, перевесило всё остальное. Я начала и не смогла остановиться." ] } },
 
-  book: { cover: "img/book_cover.jpg", url: "https://www.litres.ru/book/mar-iana-vladimirovna-semionova-34355318/do-vremeni-75323554/",
+  book: { cover: "book_cover.jpg", url: "https://www.litres.ru/book/mar-iana-vladimirovna-semionova-34355318/do-vremeni-75323554/",
     en: { tag: "my book", title: "For a Season", btn: "Read on Litres",
           text: [ "An eating disorder took many years of my life, until one day I did not choose it. When I began to recover, I realised I had almost never seen an honest story about what this illness looks like from the inside. Around me it was either romanticised or not taken seriously, reduced to “just a diet”, and it went to frightening scales. So I decided to turn my experience into a book.",
                   "“For a Season” is a novella about a seventeen-year-old sprinter, Marianna, who for years hides her illness from her mother, her best friend, her coach and even from herself. The book covers one year of her life: from the very bottom to a fragile, imperfect, but real return to herself. There is no magic recovery in it and no numbers of weight and calories, so the text does not turn into instructions for the ill. There is the truth about how casual words of those close to you sink in, and how hard it is to climb out.",
@@ -521,7 +521,7 @@ const CONFIG = {
           chapter: "Глава" } },
 
   school: {
-    clip: "img/school_a.png", sit: "img/school_b.png",
+    clip: "school_a.png", sit: "school_b.png",
     en: { tag: "school", title: "Class head",
           text: "School was a big part of my life too. I was the head of my class and looked after it at many different events: creative ones, like KVN (a student comedy contest) and the choir battle, and not creative at all, like GTO (national fitness standards) and school olympiads. Our class had a social-humanities profile, so we took on every creative contest: we won staging competitions and singing contests (I can sing), and joined charity drives and different movements.",
           cap: "my class",
@@ -571,7 +571,7 @@ const CONFIG = {
     discus:'<svg viewBox="0 0 200 120"><ellipse cx="100" cy="62" rx="80" ry="27" transform="rotate(-14 100 62)"/><ellipse cx="100" cy="62" rx="60" ry="19" transform="rotate(-14 100 62)"/><ellipse cx="100" cy="62" rx="22" ry="7" transform="rotate(-14 100 62)"/><path d="M14 104q44 12 94 2"/><path d="M148 14q24 6 36 26"/></svg>',
     football:'<svg viewBox="0 0 200 120"><circle cx="100" cy="60" r="48"/><polygon points="100,44 115.2,55 109.4,72.9 90.6,72.9 84.8,55"/><path d="M100 44V12M115.2 55l32-10M109.4 72.9l18 25M90.6 72.9l-18 25M84.8 55l-32-10"/></svg>',
     pool:'<svg viewBox="0 0 200 120"><path d="M12 30h176M12 56h176M12 82h176" stroke-dasharray="1 11" stroke-width="7"/><path d="M8 104q12-10 24 0t24 0 24 0 24 0 24 0 24 0 24 0"/></svg>',
-    spikes:'<img src="img/spikes.png" alt="">'
+    spikes:'<img src="spikes.png" alt="">'
   };
 
   function render(){
@@ -589,16 +589,16 @@ const CONFIG = {
 
     h+=chap(0);
     /* 1 skating: ice and stands */
-    h+='<section class="slide" id="skating" style="background-image:url(img/bg-ice.svg)"><div class="wrap rv">'+
+    h+='<section class="slide" id="skating" style="background-image:url(bg-ice.svg)"><div class="wrap rv">'+
        '<div class="say" style="text-align:center"><div class="tag">['+esc(sk[lang].tag)+']</div><h2>'+esc(sk[lang].title)+'</h2><p>'+esc(sk[lang].text)+'</p></div></div>'+fig("",sk.photo)+'</section>';
 
     /* 2 track */
-    h+='<section class="slide" id="track" style="background-image:url(img/bg-track.svg)"><div class="wrap rv">'+
+    h+='<section class="slide" id="track" style="background-image:url(bg-track.svg)"><div class="wrap rv">'+
        '<div class="say" style="margin-left:auto"><div class="tag">['+esc(tr[lang].tag)+']</div><h2>'+esc(tr[lang].title)+'</h2><p>'+esc(tr[lang].text)+'</p></div></div>'+
        fig("a",tr.photos[0])+'</section>';
 
     /* 3 results: stadium */
-    h+='<section class="slide on-dark" id="results" style="background-image:url(img/bg-stadium.svg)"><div class="wrap rv">'+
+    h+='<section class="slide on-dark" id="results" style="background-image:url(bg-stadium.svg)"><div class="wrap rv">'+
        '<div class="say dk"><div class="tag">['+esc(rs[lang].tag)+']</div><h2>'+esc(rs[lang].title)+'</h2><p>'+esc(rs[lang].text)+'</p>'+facts(rs[lang].facts).replace('class="facts"','class="facts two"')+'</div></div>'+fig("",rs.photo)+'</section>';
 
     /* 4 adaptive */
@@ -617,7 +617,7 @@ const CONFIG = {
        '<a class="btn" href="'+esc(vx.site)+'" target="_blank" rel="noopener">'+esc(V.site)+'</a><div class="soc">'+soc(vx.socials)+'</div></div>'+
        '<div class="rimg"></div></div></div></section>';
     h+='<section class="slide roman" id="vox2">'+frieze()+'<div class="wrap"><div class="rgrid rv"><div class="txt"><div class="num">MMXXVI</div><div class="tag">['+esc(V.phTag)+']</div><h2>'+esc(V.phTitle)+'</h2>'+ps(V.ph)+'</div>'+
-       '<div class="rimg"><img class="medal" src="img/vox_logo.jpg" alt="Vox Sciendi"></div></div></div></section>';
+       '<div class="rimg"><img class="medal" src="vox_logo.jpg" alt="Vox Sciendi"></div></div></div></section>';
     h+='<section class="slide roman" id="vox3">'+frieze()+'<div class="wrap"><div class="rgrid rv"><div class="txt"><div class="tag">['+esc(V.iTag)+']</div><h2>'+esc(V.iTitle)+'</h2><p>'+esc(V.iText)+'</p>'+
        '<div class="guestline">'+esc(V.guestsLabel)+': '+V.guests.map(esc).join(" · ")+'</div>'+
        
