@@ -462,11 +462,12 @@ const CONFIG = {
                  "Я не могла смотреть на себя и боялась чужого мнения. Но желание говорить о том, о чём говорят мало, перевесило всё остальное. Я начала и не смогла остановиться." ] } },
 
   book: { cover: "book_cover.jpg", url: "https://www.litres.ru/book/mar-iana-vladimirovna-semionova-34355318/do-vremeni-75323554/",
-    en: { tag: "my book", title: "For a Season", btn: "Read on Litres",
+    urlEn: "https://drive.google.com/file/d/1vHrncCUdTCiM_UjHRPJwsTEE2kNTDkug/view?usp=drivesdk",
+    en: { tag: "my book", title: "For a Season", btn: "Read on Litres", btnEn: "Read in English",
           text: [ "An eating disorder took many years of my life, until one day I did not choose it. When I began to recover, I realised I had almost never seen an honest story about what this illness looks like from the inside. Around me it was either romanticised or not taken seriously, reduced to “just a diet”, and it went to frightening scales. So I decided to turn my experience into a book.",
                   "“For a Season” is a novella about a seventeen-year-old sprinter, Marianna, who for years hides her illness from her mother, her best friend, her coach and even from herself. The book covers one year of her life: from the very bottom to a fragile, imperfect, but real return to herself. There is no magic recovery in it and no numbers of weight and calories, so the text does not turn into instructions for the ill. There is the truth about how casual words of those close to you sink in, and how hard it is to climb out.",
                   "The title echoes the Gospel: a temptation departs “for a season”, not for ever. The book ends with an address to the reader: to those who are ill now, and to their loved ones." ] },
-    ru: { tag: "моя книга", title: "До времени", btn: "Читать на Литрес",
+    ru: { tag: "моя книга", title: "До времени", btn: "Читать на Литрес", btnEn: "Читать на английском",
           text: [ "Расстройство пищевого поведения много лет занимало большую часть моей жизни, пока однажды я не сделала выбор не в его пользу. Когда я начала выбираться, я поняла, что почти нигде не видела честного рассказа о том, как эта болезнь выглядит изнутри. Вокруг её либо романтизируют, либо не воспринимают всерьёз, сводя к «просто диетам», и это дошло до пугающих масштабов. Тогда я решила превратить свой опыт в книгу.",
                   "«До времени» — повесть о семнадцатилетней спринтерше Марианне, которая годами прячет РПП от мамы, лучшей подруги, тренера и даже от самой себя. Книга охватывает один год её жизни: от самого дна болезни до хрупкого, неполного, но настоящего возвращения к себе. В ней нет волшебного выздоровления и нет цифр веса и калорий, чтобы текст не стал инструкцией для тех, кто болен. Зато есть правда о том, как болезнь подпитывают случайные слова близких и как трудно из неё выйти.",
                   "Название отсылает к Евангелию: искушение отходит «до времени», то есть не навсегда. Книгу завершает обращение к читателю — к тем, кто сейчас болен, и к их близким." ] } },
@@ -636,7 +637,7 @@ const CONFIG = {
     /* 9 book */
     var B=bk[lang];
     h+=chap(2);
-    h+='<section class="slide" id="book"><div class="wrap"><div class="bk rv"><img class="cover" src="'+esc(bk.cover)+'" alt="'+esc(B.title)+'"><div><div class="tag">['+esc(B.tag)+']</div><h2>'+esc(B.title)+'</h2>'+ps(B.text)+'<a class="btn" href="'+esc(bk.url)+'" target="_blank" rel="noopener">'+esc(B.btn)+'</a></div></div></div></section>';
+    h+='<section class="slide" id="book"><div class="wrap"><div class="bk rv"><img class="cover" src="'+esc(bk.cover)+'" alt="'+esc(B.title)+'"><div><div class="tag">['+esc(B.tag)+']</div><h2>'+esc(B.title)+'</h2>'+ps(B.text)+'<a class="btn" href="'+esc(bk.url)+'" target="_blank" rel="noopener">'+esc(B.btn)+'</a><a class="btn" href="'+esc(bk.urlEn)+'" target="_blank" rel="noopener">'+esc(B.btnEn)+'</a></div></div></div></section>';
 
     /* 10 writing */
     var S=st[lang];
